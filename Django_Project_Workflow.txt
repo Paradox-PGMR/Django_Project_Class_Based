@@ -1,0 +1,78 @@
+AJAX call then CRUD
+PDF Document Creation today task
+
+Step by Step Procedure
+1. Django Project Install
+2. App Create
+3. Based Project Type there should be multiple apps
+4. MVT Pattern is followed -> Model View Template
+
+Front End
+5. Template is actually the HTML or the Web Pages -> html layout -> bootstrap 
+													-> header -> footer -> base
+														-> common html layout
+														-> html form design based on form
+
+Back End
+6. Model -> Database -> Object -> Full DB Design
+	App to app model defined as different parts of the database
+7. View -> Basic Logic Operation (What Template to show, what data to pass, basically the logic of how the website will work is being defined in this part)
+ This is a modular design
+8. URLS -> To add bew app to main project
+
+(Advanced parts are Session, Middleware, Authentication, AJAX, Security)
+
+	-> All types of CRUD Operations
+		Data Operation parts are seen in the CRUD part
+
+9. Authentication
+	-> Local Authentication
+	-> API Based
+	-> Protect the data based on user
+	-> Session Generation
+	-> Middleware
+	
+10. Beautify
+	-> AJAX
+	-> CSS
+	-> Data Operation
+	
+	
+Hyper Text Transfer Protocol -> SSL -> Open Source
+Secure (HTTPS)
+
+HTTP Toolkit
+
+Private
+Public Key
+
+Open Source Encrypt -> Public Key
+
+$.ajax({}); -> Main structure of AJAX
+
+$.ajax({
+        url: `/students/update/${id}/`,
+        type: 'POST',
+        data: $(this).serialize(),
+        headers: {'X-CSRFToken': csrftoken},
+        success: function(data) {
+          const updatedLi = `<li data-id="${data.id}">${data.name} - ${data.email} - ${data.course}
+            <button class="editBtn">Edit</button>
+            <button class="deleteBtn">Delete</button></li>`;
+          $(`li[data-id="${data.id}"]`).replaceWith(updatedLi);
+          $('#editModal').hide();
+        }
+      });
+	  
+data: $(this).serialize() -> Basically, this is taking all the data from the form and making JSON key value pair for each data points such as 'name':"Abrar"
+								If we do not use this then we would have to use { 'name': $('#name').value(), ....
+
+PDF | PDF Make
+Data Table
+Report
+Basic jQuery Process
+Coding Format
+Invoice Create
+
+SELECT * FROM student LIMIT 10 OFFSET 1 | LIMIT 0,10 -> The limit sets the data entries to 10 per page usually. 
+														-> The offset ensures that the first entry points to after the number of the offset pointer. Basically, the position number from the offset is denied.

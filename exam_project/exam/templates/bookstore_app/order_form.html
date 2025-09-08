@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Bookstore Order</title>
+    <style>
+        body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.6;
+        margin: 0;
+        background-color: #f8f9fa;
+        color: #212529; }
+
+        .container {
+        max-width: 800px;
+        margin: 2em auto;
+        background: #fff;
+        padding: 25px;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.05); }
+
+        h1, h2 {
+        color: #343a40;
+        border-bottom: 2px solid #dee2e6;
+        padding-bottom: 10px; }
+
+        .book-item {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 10px;
+        align-items: center; }
+
+        .book-item input, .book-item select {
+        padding: 10px;
+        border: 1px
+        solid #ced4da;
+        border-radius: 4px;
+        font-size: 16px; }
+
+        .book-item select[name="isbn"] { flex: 3; }
+
+        .book-item input[name="quantity"] { flex: 1; }
+        button {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 4px;
+        color: #fff;
+        cursor: pointer;
+        font-size: 16px; }
+
+        #add-book-btn { background-color: #007BFF; }
+
+        #submit-btn {
+        background-color: #28a745;
+        margin-top: 15px;
+        width: 100%; }
+
+        .remove-btn {
+        background-color: #dc3545;
+        padding: 8px 12px; }
+
+        #receipt {
+        margin-top: 30px;
+        background-color: #e9ecef;
+        padding: 20px;
+        border-radius: 8px;
+        border: 1px solid #dee2e6; }
+
+        pre { white-space: pre-wrap; word-wrap: break-word; font-family: "Courier New", Courier, monospace; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Place Your Order</h1>
+        <p>Select books from our catalog and specify the quantity.</p>
+        <form action="{% url 'order_form' %}" method="post">
+            {% csrf_token %}
+            <div id="book-list">
+                <!-- Initial book entry row -->
+                <div class="book-item">
+                    <select name="isbn" required>
+                        <option value="" disabled selected>-- Select a Book --</option>
+                        {% for isbn, details in catalog.items %}
+                        <option value="{{ isbn }}">{{ details.title }}</option>
+                        {% endfor %}
+                    </select>
+                    <input type="number" name="quantity" placeholder="Qty" min="1" value="1" required>
+                </div>
+            </div>
+            <button type="button" id="add-book-btn">Add Another Book</button>
+            <br>
+            <button type="submit" id="submit-btn">Generate Receipt</button>
+        </form>
+
+        {% if receipt %}
+        <div id="receipt">
+            <h2>Your Receipt</h2>
+            <pre>{{ receipt }}</pre>
+        </div>
+        {% endif %}
+    </div>
+
+    <script>
+        document.getElementById('add-book-btn').addEventListener('click', function() {
+            const bookList = document.getElementById('book-list');
+            const firstItem = bookList.querySelector('.book-item');
+            const newItem = firstItem.cloneNode(true);
+
+            // Add a remove button to the new row
+            const removeBtn = document.createElement('button');
+            removeBtn.type = 'button';
+            removeBtn.className = 'remove-btn';
+            removeBtn.textContent = 'Remove';
+            newItem.appendChild(removeBtn);
+
+            bookList.appendChild(newItem);
+
+            // Add event listener to the new remove button
+            removeBtn.addEventListener('click', function() {
+                newItem.remove();
+            });
+        });
+    </script>
+</body>
+</html>
